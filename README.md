@@ -10,7 +10,7 @@ A beginner-friendly Python simulation with a **modern interactive Web GUI** (`St
   - **Priority** (Non-Preemptive & Preemptive; `0` = highest priority)
   - **Round-Robin** (Preemptive, configurable time quantum)
 - **`charts.py`** — Modern Gantt and comparison charts (`seaborn` + `matplotlib`).
-- **`presentation.html`** — Interactive 8-slide HTML presentation with live Gantt chart & Chart.js visuals (open in any browser).
+- **`presentation.html`** — Interactive 17-slide HTML presentation with live Gantt charts & Chart.js visuals (open in any browser).
 - **`explained/`** — Line-by-line commented study copies of every file (`app_explained.py`, `scheduler_explained.py`, `charts_explained.py`).
 
 ## Requirements

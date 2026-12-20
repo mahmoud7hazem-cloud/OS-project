@@ -55,7 +55,7 @@
         .slide {
             position: absolute;
             inset: 0;
-            padding: 52px 68px 64px;
+            padding: 50px 68px 56px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -70,7 +70,7 @@
             visibility: visible;
         }
 
-        /* Header & Footer Chrome */
+        /* Top Chrome */
         .top-bar {
             display: flex;
             justify-content: space-between;
@@ -91,8 +91,8 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 24px;
-            padding: 20px 0 8px;
+            gap: 22px;
+            padding: 18px 0 6px;
             min-height: 0;
         }
 
@@ -102,26 +102,26 @@
             font-weight: 400;
             letter-spacing: -0.015em;
             color: var(--ink);
-            line-height: 1.05;
+            line-height: 1.06;
         }
 
-        h1.title-serif { font-size: clamp(44px, 5.4vw, 72px); }
-        h2.title-serif { font-size: clamp(30px, 3.3vw, 44px); }
+        h1.title-serif { font-size: clamp(46px, 5.5vw, 76px); }
+        h2.title-serif { font-size: clamp(30px, 3.2vw, 44px); }
 
         .lead {
-            font-size: clamp(15px, 1.35vw, 18.5px);
+            font-size: clamp(15px, 1.3vw, 18px);
             color: var(--ink-2);
-            line-height: 1.55;
+            line-height: 1.58;
             max-width: 660px;
         }
 
         .mono { font-family: var(--mono); }
 
-        /* Layouts */
+        /* Grids */
         .split {
             display: grid;
-            grid-template-columns: 1.05fr 1fr;
-            gap: 44px;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
             align-items: center;
             width: 100%;
         }
@@ -134,18 +134,30 @@
             width: 100%;
         }
 
-        .cols-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            width: 100%;
-        }
+        .cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; width: 100%; }
+        .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; }
+        .cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; width: 100%; }
 
         .panel {
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 12px;
             padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .panel h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .panel p {
+            font-size: 14px;
+            color: var(--ink-2);
+            line-height: 1.55;
         }
 
         /* Clean Lists */
@@ -161,9 +173,7 @@
             border-left: 2px solid var(--line);
         }
 
-        .plain-list li.highlight {
-            border-left-color: var(--accent);
-        }
+        .plain-list li.highlight { border-left-color: var(--accent); }
 
         .plain-list strong {
             display: block;
@@ -177,6 +187,72 @@
             color: var(--ink-2);
             line-height: 1.5;
         }
+
+        /* Agenda Numbered Rows */
+        .agenda-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .agenda-item {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 22px 24px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .agenda-num {
+            font-family: var(--serif);
+            font-size: 36px;
+            line-height: 1;
+            color: var(--accent);
+            min-width: 34px;
+        }
+
+        .agenda-item h3 { font-size: 16.5px; margin-bottom: 4px; }
+        .agenda-item p { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+
+        /* Lifecycle Flow */
+        .flow-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .flow-node {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 16px 18px;
+            text-align: center;
+        }
+
+        .flow-node.active-node {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .flow-node b { display: block; font-size: 14.5px; margin-bottom: 4px; }
+        .flow-node span { font-size: 12.5px; color: var(--ink-2); }
+        .flow-arrow { font-size: 18px; color: var(--ink-3); text-align: center; }
+
+        /* Formula Cards */
+        .formula-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+        .formula-name { font-size: 12px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; }
+        .formula-eq { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--ink); margin: 8px 0 4px; }
+        .formula-note { font-size: 12.5px; color: var(--ink-2); }
 
         /* Clean Tables */
         table.clean-table {
@@ -194,15 +270,15 @@
             font-weight: 600;
             color: var(--ink-2);
             background: #F3F2EE;
-            padding: 11px 16px;
+            padding: 10px 14px;
             border-bottom: 1px solid var(--line);
-            font-size: 12px;
+            font-size: 11.5px;
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }
 
         table.clean-table td {
-            padding: 12px 16px;
+            padding: 11px 14px;
             border-bottom: 1px solid #EFECE6;
             color: var(--ink);
             vertical-align: top;
@@ -210,6 +286,7 @@
         }
 
         table.clean-table tr:last-child td { border-bottom: none; }
+        table.clean-table tr.best-row td { background: #F5F9FF; }
 
         .type-tag {
             display: inline-block;
@@ -221,51 +298,43 @@
         .tag-non { background: #F1F5F9; color: #334155; }
         .tag-pre { background: #EFF6FF; color: #1D4ED8; }
 
-        /* Title Slide Decorative Gantt Strip */
+        /* Title Slide Strip */
         .title-strip {
             display: flex;
             gap: 4px;
             width: 100%;
             height: 12px;
-            margin-top: 28px;
+            margin-top: 26px;
             border-radius: 6px;
             overflow: hidden;
         }
 
-        /* Architecture Boxes */
-        .file-card {
+        /* Trace Timeline Strip (Single Algorithm) */
+        .mini-gantt {
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 12px;
-            padding: 20px 22px;
+            padding: 16px 20px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
         }
 
-        .file-name {
-            font-family: var(--mono);
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--accent);
+        .mini-bar {
+            height: 34px;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            background: #F3F4F6;
         }
 
-        .file-role {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--ink);
-        }
-
-        .file-desc {
-            font-size: 13.5px;
-            color: var(--ink-2);
-            line-height: 1.5;
-        }
+        /* Architecture & Loop */
+        .file-name { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--accent); }
 
         .loop-strip {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
+            gap: 12px;
             width: 100%;
         }
 
@@ -273,46 +342,44 @@
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 10px;
-            padding: 12px 14px;
-            font-size: 12.5px;
+            padding: 16px 16px;
+            font-size: 13px;
             color: var(--ink-2);
-            line-height: 1.4;
+            line-height: 1.5;
         }
 
-        .loop-step b {
-            display: block;
-            color: var(--ink);
-            font-size: 13px;
-            margin-bottom: 3px;
+        .loop-step .step-idx {
+            font-family: var(--serif);
+            font-size: 28px;
+            line-height: 1;
+            color: var(--accent);
+            margin-bottom: 6px;
         }
+
+        .loop-step b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
 
         /* Gantt Visualization */
         .gantt-box {
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 12px;
-            padding: 18px 22px;
+            padding: 16px 20px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 9px;
         }
 
         .gantt-row {
             display: grid;
-            grid-template-columns: 152px 1fr 56px;
+            grid-template-columns: 152px 1fr 54px;
             align-items: center;
             gap: 12px;
         }
 
-        .gantt-name {
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--ink);
-            text-align: right;
-        }
+        .gantt-name { font-size: 12.5px; font-weight: 600; color: var(--ink); text-align: right; }
 
         .gantt-bar {
-            height: 24px;
+            height: 23px;
             background: #F3F4F6;
             border-radius: 5px;
             overflow: hidden;
@@ -329,16 +396,11 @@
             border-right: 1px solid rgba(255, 255, 255, 0.7);
         }
 
-        .gantt-end {
-            font-family: var(--mono);
-            font-size: 12px;
-            color: var(--ink-3);
-            text-align: right;
-        }
+        .gantt-end { font-family: var(--mono); font-size: 12px; color: var(--ink-3); text-align: right; }
 
         .gantt-axis {
             display: grid;
-            grid-template-columns: 152px 1fr 56px;
+            grid-template-columns: 152px 1fr 54px;
             gap: 12px;
             font-family: var(--mono);
             font-size: 11px;
@@ -346,48 +408,16 @@
             margin-top: 2px;
         }
 
-        .axis-ticks {
-            display: flex;
-            justify-content: space-between;
-        }
+        .axis-ticks { display: flex; justify-content: space-between; }
 
-        .legend-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            font-size: 12px;
-            color: var(--ink-2);
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .swatch {
-            width: 11px;
-            height: 11px;
-            border-radius: 3px;
-        }
+        .legend-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--ink-2); }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .swatch { width: 11px; height: 11px; border-radius: 3px; }
 
         /* Stat Callouts */
-        .stat-block {
-            border-top: 2px solid var(--ink);
-            padding-top: 10px;
-        }
-        .stat-num {
-            font-family: var(--serif);
-            font-size: 40px;
-            line-height: 1;
-            color: var(--ink);
-        }
-        .stat-label {
-            font-size: 13px;
-            color: var(--ink-2);
-            margin-top: 4px;
-            line-height: 1.4;
-        }
+        .stat-block { border-top: 2px solid var(--ink); padding-top: 10px; }
+        .stat-num { font-family: var(--serif); font-size: 38px; line-height: 1; color: var(--ink); }
+        .stat-label { font-size: 13px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
 
         /* Charts */
         .chart-panel {
@@ -412,7 +442,7 @@
         }
         .cmd-comment { color: #9CA3AF; font-size: 12.5px; }
 
-        /* Minimal Navigation Footer */
+        /* Minimal Navigation */
         .nav-bar {
             position: fixed;
             bottom: 16px;
@@ -447,7 +477,7 @@
             font-family: var(--mono);
             font-size: 12px;
             color: var(--ink-2);
-            min-width: 44px;
+            min-width: 52px;
             text-align: center;
         }
 
@@ -463,7 +493,8 @@
 
         @media (max-width: 820px) {
             .slide { padding: 24px 22px 58px; overflow-y: auto; }
-            .split, .split-wide, .cols-3, .loop-strip { grid-template-columns: 1fr; gap: 16px; }
+            .split, .split-wide, .cols-2, .cols-3, .cols-4, .agenda-grid, .loop-strip, .flow-row { grid-template-columns: 1fr; gap: 14px; }
+            .flow-arrow { display: none; }
             .gantt-row, .gantt-axis { grid-template-columns: 105px 1fr 44px; }
             .chart-panel { height: 240px; }
         }
@@ -500,16 +531,55 @@
                 </div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-3);">
-                <span>FCFS &middot; SJF &middot; SRTF &middot; Priority &middot; Round-Robin</span>
-                <span>Use arrow keys &larr; &rarr; or press F for fullscreen</span>
+            <div></div>
+        </section>
+
+        <!-- SLIDE 2: AGENDA -->
+        <section class="slide">
+            <div class="top-bar">
+                <span class="section-tag">Overview</span>
+                <span>What we'll cover</span>
+            </div>
+
+            <div class="main-area">
+                <h2 class="title-serif">Presentation Outline</h2>
+                <div class="agenda-grid">
+                    <div class="agenda-item">
+                        <div class="agenda-num">01</div>
+                        <div>
+                            <h3>Motivation &amp; OS Concepts</h3>
+                            <p>Why CPU scheduling matters, the process lifecycle, and the four metrics we measure.</p>
+                        </div>
+                    </div>
+                    <div class="agenda-item">
+                        <div class="agenda-num">02</div>
+                        <div>
+                            <h3>The 6 Scheduling Algorithms</h3>
+                            <p>How FCFS, SJF, SRTF, Priority (both modes), and Round-Robin decide who gets the CPU.</p>
+                        </div>
+                    </div>
+                    <div class="agenda-item">
+                        <div class="agenda-num">03</div>
+                        <div>
+                            <h3>How Our Simulator Works</h3>
+                            <p>Our clean 3-file Python architecture and the 5-step tick-by-tick clock loop.</p>
+                        </div>
+                    </div>
+                    <div class="agenda-item">
+                        <div class="agenda-num">04</div>
+                        <div>
+                            <h3>Benchmarks, Experiments &amp; Demo</h3>
+                            <p>Real Gantt charts, context-switch overhead sweeps, Round-Robin quantum tuning, and a live run.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- SLIDE 2: WHY WE BUILT THIS -->
+        <!-- SLIDE 3: WHY WE BUILT THIS -->
         <section class="slide">
             <div class="top-bar">
-                <span class="section-tag">01 / Background</span>
+                <span class="section-tag">01 / Motivation</span>
                 <span>Why build a simulator?</span>
             </div>
 
@@ -529,22 +599,328 @@
                         </li>
                         <li>
                             <strong>Context switches aren't free</strong>
-                            <span>Every time the CPU switches processes, it spends ticks saving registers and loading the next process state.</span>
+                            <span>Every time the CPU switches processes, it spends cycles saving registers and loading the next process state.</span>
                         </li>
                         <li>
                             <strong>What we wanted to see live</strong>
-                            <span>Change one process burst, drag the time quantum slider, and watch every algorithm's schedule update on the spot.</span>
+                            <span>Change one process burst, drag the time quantum slider, and watch every algorithm's schedule update immediately.</span>
                         </li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- SLIDE 3: THE 6 ALGORITHMS -->
+        <!-- SLIDE 4: PROCESS LIFECYCLE & METRICS -->
+        <section class="slide">
+            <div class="top-bar">
+                <span class="section-tag">01 / OS Fundamentals</span>
+                <span>States &amp; performance metrics</span>
+            </div>
+
+            <div class="main-area" style="gap: 24px;">
+                <h2 class="title-serif">From arrival to completion — what we track</h2>
+
+                <div class="flow-row">
+                    <div class="flow-node">
+                        <b>1. Arrival</b>
+                        <span>Process enters at <span class="mono">t = arrival</span></span>
+                    </div>
+                    <div class="flow-arrow">&rarr;</div>
+                    <div class="flow-node">
+                        <b>2. Ready Queue</b>
+                        <span>Waits until selected by scheduler</span>
+                    </div>
+                    <div class="flow-arrow">&rarr;</div>
+                    <div class="flow-node active-node">
+                        <b>3. Running (CPU)</b>
+                        <span>Executes ticks (or gets preempted)</span>
+                    </div>
+                    <div class="flow-arrow">&rarr;</div>
+                    <div class="flow-node">
+                        <b>4. Finished</b>
+                        <span>Remaining burst reaches <span class="mono">0</span></span>
+                    </div>
+                </div>
+
+                <div class="cols-4">
+                    <div class="formula-card">
+                        <div class="formula-name">Turnaround Time</div>
+                        <div class="formula-eq">Finish &minus; Arrival</div>
+                        <div class="formula-note">Total time spent in the system.</div>
+                    </div>
+                    <div class="formula-card">
+                        <div class="formula-name">Waiting Time</div>
+                        <div class="formula-eq">Turnaround &minus; Burst</div>
+                        <div class="formula-note">Time sitting in the ready queue.</div>
+                    </div>
+                    <div class="formula-card">
+                        <div class="formula-name">Response Time</div>
+                        <div class="formula-eq">First Start &minus; Arrival</div>
+                        <div class="formula-note">Delay before the first CPU tick.</div>
+                    </div>
+                    <div class="formula-card">
+                        <div class="formula-name">CPU Utilization</div>
+                        <div class="formula-eq">Total Burst / Makespan</div>
+                        <div class="formula-note">Share of time doing useful work.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: NON-PREEMPTIVE VS PREEMPTIVE -->
+        <section class="slide">
+            <div class="top-bar">
+                <span class="section-tag">02 / Scheduling Concepts</span>
+                <span>The core design split</span>
+            </div>
+
+            <div class="main-area">
+                <h2 class="title-serif">Non-Preemptive vs. Preemptive</h2>
+
+                <div class="cols-2">
+                    <div class="panel">
+                        <span class="type-tag tag-non" style="width: fit-content;">Non-Preemptive</span>
+                        <h3>Runs to completion once started</h3>
+                        <p>Once the scheduler gives a process the CPU, it keeps running until its burst finishes — even if a shorter or higher-priority job arrives right after.</p>
+                        <ul class="plain-list" style="margin-top: 8px; gap: 12px;">
+                            <li>
+                                <strong>Pros</strong>
+                                <span>Minimal context switches, higher CPU utilization, simpler behavior.</span>
+                            </li>
+                            <li>
+                                <strong>Cons</strong>
+                                <span>Slow response times; urgent or short processes wait behind long ones.</span>
+                            </li>
+                            <li>
+                                <strong>Algorithms in our app</strong>
+                                <span>FCFS, SJF, and Non-Preemptive Priority.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="panel" style="border-color: #BFDBFE;">
+                        <span class="type-tag tag-pre" style="width: fit-content;">Preemptive</span>
+                        <h3>OS can interrupt mid-execution</h3>
+                        <p>The scheduler checks on every tick whether the running process should yield the CPU back to the ready queue — either for a better candidate or an expired time slice.</p>
+                        <ul class="plain-list" style="margin-top: 8px; gap: 12px;">
+                            <li class="highlight">
+                                <strong>Pros</strong>
+                                <span>Much faster response times and fairer sharing across interactive tasks.</span>
+                            </li>
+                            <li>
+                                <strong>Cons</strong>
+                                <span>More context switches, which lowers CPU utilization when CS overhead &gt; 0.</span>
+                            </li>
+                            <li>
+                                <strong>Algorithms in our app</strong>
+                                <span>SRTF, Preemptive Priority, and Round-Robin.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: FCFS & SJF -->
         <section class="slide">
             <div class="top-bar">
                 <span class="section-tag">02 / Algorithms</span>
-                <span>6 scheduling policies implemented</span>
+                <span>Non-preemptive policies</span>
+            </div>
+
+            <div class="main-area">
+                <h2 class="title-serif">FCFS &amp; Shortest Job First (SJF)</h2>
+
+                <div class="cols-2">
+                    <div class="panel">
+                        <h3>First-Come, First-Served (FCFS)</h3>
+                        <p>Works like a grocery store checkout line: the ready queue is strict FIFO. Whoever arrives first runs until finished.</p>
+                        <p><strong>What goes wrong:</strong> The <em>convoy effect</em>. In our sample workload, <span class="mono">P1</span> (burst 8) holds the CPU first, forcing <span class="mono">P5</span> (burst 2) to wait until tick 30.</p>
+                        <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2);">
+                            Sample run (CS=1): <strong>13.4</strong> avg wait &middot; <strong>4</strong> switches &middot; <strong>87.5%</strong> util
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Shortest Job First (SJF)</h3>
+                        <p>Whenever the CPU becomes free, SJF looks at every process currently waiting and picks the one with the smallest total CPU burst.</p>
+                        <p><strong>Why it works well:</strong> Clearing short jobs first shrinks waiting time for everyone behind them. After <span class="mono">P1</span> finishes at tick 8, SJF runs <span class="mono">P5</span> (burst 2) immediately.</p>
+                        <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2);">
+                            Sample run (CS=1): <strong>10.2</strong> avg wait &middot; <strong>4</strong> switches &middot; <strong>87.5%</strong> util
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: SRTF DEEP DIVE -->
+        <section class="slide">
+            <div class="top-bar">
+                <span class="section-tag">02 / Algorithms</span>
+                <span>Preemptive shortest job</span>
+            </div>
+
+            <div class="main-area" style="gap: 20px;">
+                <h2 class="title-serif">SRTF — Shortest Remaining Time First</h2>
+                <p class="lead">
+                    SRTF is the preemptive version of SJF. Whenever a new process arrives with strictly less remaining time than the process on the CPU, the OS switches immediately.
+                </p>
+
+                <div class="mini-gantt">
+                    <div style="font-size: 12.5px; font-weight: 600; color: var(--ink-2);">Exact SRTF timeline on our 5-process sample (CS = 1):</div>
+                    <div class="mini-bar" id="srtfStrip"></div>
+                    <div class="axis-ticks mono" style="font-size: 11px; color: var(--ink-3);">
+                        <span>t=0: P1 starts</span>
+                        <span>t=1: P2 (4) preempts P1 (7 left)</span>
+                        <span>t=6: P5 (2) runs next</span>
+                        <span>t=16: P1 resumes</span>
+                        <span>t=33: P3 ends</span>
+                    </div>
+                </div>
+
+                <div class="cols-3">
+                    <div class="stat-block">
+                        <div class="stat-num">9.6t</div>
+                        <div class="stat-label">Lowest average waiting time of all 6 algorithms</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-num">6.6t</div>
+                        <div class="stat-label">Lowest average response time on our workload</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-num">5</div>
+                        <div class="stat-label">Only 1 extra context switch compared to SJF</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: PRIORITY SCHEDULING -->
+        <section class="slide">
+            <div class="top-bar">
+                <span class="section-tag">02 / Algorithms</span>
+                <span>Urgency-based scheduling</span>
+            </div>
+
+            <div class="main-area">
+                <h2 class="title-serif">Priority Scheduling (Non-Preemptive &amp; Preemptive)</h2>
+
+                <div class="split">
+                    <ul class="plain-list">
+                        <li class="highlight">
+                            <strong>Convention: 0 = highest priority</strong>
+                            <span>Each process carries an integer priority. Lower numbers beat higher numbers, with arrival time breaking ties.</span>
+                        </li>
+                        <li>
+                            <strong>Non-preemptive Priority</strong>
+                            <span><span class="mono">P1</span> finishes its full 8 ticks first, then <span class="mono">P5</span> (priority 0) runs at tick 9. Total switches: 4.</span>
+                        </li>
+                        <li>
+                            <strong>Preemptive Priority</strong>
+                            <span>At tick 2, <span class="mono">P3</span> (pri 1) interrupts <span class="mono">P1</span> (pri 2). At tick 4, <span class="mono">P5</span> (pri 0) interrupts <span class="mono">P3</span> immediately.</span>
+                        </li>
+                        <li>
+                            <strong>Classic risk: Starvation</strong>
+                            <span>Low-priority jobs like <span class="mono">P2</span> (pri 3) get pushed to the very end. Real OSes fix this with <em>aging</em>.</span>
+                        </li>
+                    </ul>
+
+                    <div class="panel" style="gap: 14px;">
+                        <h3>How the two modes compared (CS = 1)</h3>
+                        <table class="clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Non-Preemptive</th>
+                                    <th>Preemptive</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Avg Wait</td>
+                                    <td><strong>12.2</strong> ticks</td>
+                                    <td>14.2 ticks</td>
+                                </tr>
+                                <tr>
+                                    <td>Avg Response</td>
+                                    <td>12.2 ticks</td>
+                                    <td><strong>10.4</strong> ticks</td>
+                                </tr>
+                                <tr>
+                                    <td>Context Switches</td>
+                                    <td><strong>4</strong></td>
+                                    <td>6</td>
+                                </tr>
+                                <tr>
+                                    <td>CPU Utilization</td>
+                                    <td><strong>87.5%</strong></td>
+                                    <td>82.4%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="font-size: 13px;">Preemption got urgent jobs (<span class="mono">P5</span>, <span class="mono">P3</span>) started sooner, but the 2 extra switches raised total waiting time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: ROUND-ROBIN -->
+        <section class="slide">
+            <div class="top-bar">
+                <span class="section-tag">02 / Algorithms</span>
+                <span>Fair time-sharing</span>
+            </div>
+
+            <div class="main-area" style="gap: 20px;">
+                <h2 class="title-serif">Round-Robin — Fair Turns for Every Process</h2>
+
+                <div class="split">
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <p class="lead">
+                            Round-Robin gives every ready process at most <strong>q ticks</strong> (the time quantum). If it isn't finished yet, it moves to the back of the queue and waits for its next turn.
+                        </p>
+                        <ul class="plain-list">
+                            <li class="highlight">
+                                <strong>Zero starvation</strong>
+                                <span>Every process in the queue is guaranteed CPU time within a bounded wait.</span>
+                            </li>
+                            <li>
+                                <strong>Built for interactive systems</strong>
+                                <span>Users feel responsive apps because no single long job can monopolize the CPU.</span>
+                            </li>
+                            <li>
+                                <strong>Everything depends on q</strong>
+                                <span>Too small causes constant switching; too large behaves just like FCFS.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Round-Robin (q = 4, CS = 1)</h3>
+                        <div class="mini-bar" id="rrStrip" style="height: 30px;"></div>
+                        <p style="font-size: 13px; margin-top: 6px;">
+                            Notice the 8 yellow <span class="mono">CS</span> slices between turns. Every process gets started quickly (avg response <strong>8.0</strong> ticks), but total makespan stretches to <strong>36 ticks</strong>.
+                        </p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line);">
+                            <div>
+                                <div class="formula-name">Switches</div>
+                                <div style="font-size: 22px; font-weight: 700;">8</div>
+                            </div>
+                            <div>
+                                <div class="formula-name">CS Time Lost</div>
+                                <div style="font-size: 22px; font-weight: 700;">22.2%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: ALL 6 AT A GLANCE -->
+        <section class="slide">
+            <div class="top-bar">
+                <span class="section-tag">02 / Summary</span>
+                <span>All 6 policies compared</span>
             </div>
 
             <div class="main-area" style="gap: 16px;">
@@ -576,7 +952,7 @@
                             <td><strong>SRTF</strong></td>
                             <td><span class="type-tag tag-pre">Preemptive</span></td>
                             <td>Switches immediately if a new arrival has less remaining time.</td>
-                            <td>Best wait &amp; turnaround, more context switches.</td>
+                            <td>Best wait &amp; turnaround, slightly more switches.</td>
                         </tr>
                         <tr>
                             <td><strong>Priority</strong></td>
@@ -601,65 +977,102 @@
             </div>
         </section>
 
-        <!-- SLIDE 4: HOW IT WORKS -->
+        <!-- SLIDE 11: CODE ARCHITECTURE -->
         <section class="slide">
             <div class="top-bar">
-                <span class="section-tag">03 / Code Structure</span>
-                <span>Kept intentionally simple</span>
+                <span class="section-tag">03 / Architecture</span>
+                <span>Clean project structure</span>
             </div>
 
             <div class="main-area" style="gap: 22px;">
                 <h2 class="title-serif">Three files do the entire job</h2>
 
                 <div class="cols-3">
-                    <div class="file-card">
-                        <div class="file-name">app.py</div>
-                        <div class="file-role">Streamlit Web UI</div>
-                        <div class="file-desc">Editable process table (new rows auto-fill <span class="mono">P6, 0, 0, 0</span>), sidebar sliders for quantum and CS overhead, KPI cards, and 3 tabs.</div>
+                    <div class="panel">
+                        <div class="file-name">app.py &middot; 113 lines</div>
+                        <h3>Streamlit Web UI</h3>
+                        <p>Editable process table (clicking <span class="mono">+</span> auto-fills <span class="mono">P(n+1)</span> with <span class="mono">0</span> defaults), sidebar sliders for quantum and CS overhead, top KPI cards, and 3 result tabs.</p>
                     </div>
-                    <div class="file-card">
-                        <div class="file-name">scheduler.py</div>
-                        <div class="file-role">Tick-by-Tick Engine</div>
-                        <div class="file-desc">Runs one shared clock loop for all 6 algorithms, inserts <span class="mono">IDLE</span> and <span class="mono">CS</span> blocks, and computes wait, turnaround, response, and CPU utilization.</div>
+                    <div class="panel">
+                        <div class="file-name">scheduler.py &middot; 137 lines</div>
+                        <h3>Simulation Engine</h3>
+                        <p>Pure Python tick-by-tick engine supporting all 6 algorithms, <span class="mono">IDLE</span> fast-forwarding, explicit <span class="mono">CS</span> blocks, and exact metric formulas.</p>
                     </div>
-                    <div class="file-card">
-                        <div class="file-name">charts.py</div>
-                        <div class="file-role">Plots &amp; Visuals</div>
-                        <div class="file-desc">Uses Matplotlib and Seaborn to draw color-coded Gantt timelines, Wait vs. Turnaround bars, and the CS overhead sweep curve.</div>
+                    <div class="panel">
+                        <div class="file-name">charts.py &middot; 77 lines</div>
+                        <h3>Visualizations</h3>
+                        <p>Uses Matplotlib and Seaborn to draw color-coded Gantt timelines, Waiting vs. Turnaround bar charts, and the CS overhead sweep curve.</p>
                     </div>
                 </div>
 
-                <div>
-                    <div style="font-size: 12.5px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
-                        What happens on every CPU tick inside simulate()
-                    </div>
-                    <div class="loop-strip">
-                        <div class="loop-step"><b>1. Admit</b>Push any process whose arrival &le; clock into the ready queue.</div>
-                        <div class="loop-step"><b>2. Preempt?</b>Check if RR quantum expired or a better job arrived.</div>
-                        <div class="loop-step"><b>3. Dispatch</b>Pick next process; if PID changed, charge CS overhead ticks.</div>
-                        <div class="loop-step"><b>4. Run 1 tick</b>Record timeline block and subtract 1 from remaining burst.</div>
-                        <div class="loop-step"><b>5. Finish</b>When remaining hits 0, record finish time and free the CPU.</div>
+                <div class="panel" style="flex-direction: row; justify-content: space-between; align-items: center; padding: 16px 22px;">
+                    <div>
+                        <strong style="font-size: 14.5px; display: block; margin-bottom: 2px;">Plus an <span class="mono">explained/</span> study folder</strong>
+                        <span style="font-size: 13.5px; color: var(--ink-2);">Mirrors all 3 files (<span class="mono">app_explained.py</span>, <span class="mono">scheduler_explained.py</span>, <span class="mono">charts_explained.py</span>) with plain-English comments on every line for study and viva prep.</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SLIDE 5: GANTT BENCHMARK -->
+        <!-- SLIDE 12: THE 5-STEP ENGINE LOOP -->
         <section class="slide">
             <div class="top-bar">
-                <span class="section-tag">04 / Sample Run</span>
+                <span class="section-tag">03 / Implementation</span>
+                <span class="mono">scheduler.py &rarr; simulate()</span>
+            </div>
+
+            <div class="main-area" style="gap: 24px;">
+                <div>
+                    <h2 class="title-serif" style="margin-bottom: 8px;">One 5-step clock loop runs all 6 algorithms</h2>
+                    <p class="lead">Instead of writing 6 separate simulators, every algorithm shares the same tick-by-tick loop and only differs in two small helpers: <span class="mono">pick_next()</span> and <span class="mono">should_preempt()</span>.</p>
+                </div>
+
+                <div class="loop-strip">
+                    <div class="loop-step">
+                        <div class="step-idx">1</div>
+                        <b>Admit</b>
+                        Move all processes with <span class="mono">arrival &le; time</span> into the ready queue.
+                    </div>
+                    <div class="loop-step">
+                        <div class="step-idx">2</div>
+                        <b>Preempt?</b>
+                        Check if RR quantum finished, or a shorter/higher-priority job arrived.
+                    </div>
+                    <div class="loop-step">
+                        <div class="step-idx">3</div>
+                        <b>Dispatch</b>
+                        Pick next job (or fast-forward <span class="mono">IDLE</span>). Charge <span class="mono">CS</span> ticks if PID changed.
+                    </div>
+                    <div class="loop-step">
+                        <div class="step-idx">4</div>
+                        <b>Run 1 tick</b>
+                        Append to Gantt timeline, merge consecutive ticks, decrement remaining burst.
+                    </div>
+                    <div class="loop-step">
+                        <div class="step-idx">5</div>
+                        <b>Finish</b>
+                        When remaining hits 0, save <span class="mono">finish</span> time and free the CPU.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 13: SAMPLE WORKLOAD & GANTT CHARTS -->
+        <section class="slide">
+            <div class="top-bar">
+                <span class="section-tag">04 / Benchmark</span>
                 <span class="mono">5 processes &middot; q = 4 &middot; CS = 1</span>
             </div>
 
-            <div class="main-area" style="gap: 16px;">
+            <div class="main-area" style="gap: 14px;">
                 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;">
-                    <h2 class="title-serif">Gantt charts on the same 5 processes</h2>
+                    <h2 class="title-serif">Gantt charts on our default workload</h2>
                     <div class="legend-row">
-                        <span class="legend-item"><span class="swatch" style="background:#3b82f6"></span>P1 (0, 8, pri 2)</span>
-                        <span class="legend-item"><span class="swatch" style="background:#10b981"></span>P2 (1, 4, pri 3)</span>
-                        <span class="legend-item"><span class="swatch" style="background:#8b5cf6"></span>P3 (2, 9, pri 1)</span>
-                        <span class="legend-item"><span class="swatch" style="background:#f97316"></span>P4 (3, 5, pri 2)</span>
-                        <span class="legend-item"><span class="swatch" style="background:#06b6d4"></span>P5 (4, 2, pri 0)</span>
+                        <span class="legend-item"><span class="swatch" style="background:#3b82f6"></span>P1 (arr 0, burst 8, pri 2)</span>
+                        <span class="legend-item"><span class="swatch" style="background:#10b981"></span>P2 (arr 1, burst 4, pri 3)</span>
+                        <span class="legend-item"><span class="swatch" style="background:#8b5cf6"></span>P3 (arr 2, burst 9, pri 1)</span>
+                        <span class="legend-item"><span class="swatch" style="background:#f97316"></span>P4 (arr 3, burst 5, pri 2)</span>
+                        <span class="legend-item"><span class="swatch" style="background:#06b6d4"></span>P5 (arr 4, burst 2, pri 0)</span>
                         <span class="legend-item"><span class="swatch" style="background:#fbbf24"></span>CS</span>
                     </div>
                 </div>
@@ -667,49 +1080,96 @@
                 <div class="gantt-box" id="ganttBox"></div>
 
                 <p style="font-size: 13.5px; color: var(--ink-2);">
-                    Notice how non-preemptive runs finish at <strong>tick 32</strong> (only 4 amber CS blocks), while Round-Robin stretches to <strong>tick 36</strong> because of 8 switches.
+                    Non-preemptive policies finish at <strong>tick 32</strong> (4 amber CS blocks). SRTF needs 33, Preemptive Priority 34, and Round-Robin stretches to <strong>tick 36</strong> due to 8 switches.
                 </p>
             </div>
         </section>
 
-        <!-- SLIDE 6: WAITING VS TURNAROUND -->
+        <!-- SLIDE 14: FULL METRICS & WAIT/TAT CHART -->
         <section class="slide">
             <div class="top-bar">
-                <span class="section-tag">05 / Results</span>
-                <span class="mono">CS Overhead = 1 tick</span>
+                <span class="section-tag">04 / Benchmark Results</span>
+                <span class="mono">q = 4 &middot; CS Overhead = 1 tick</span>
             </div>
 
-            <div class="main-area">
+            <div class="main-area" style="gap: 18px;">
+                <h2 class="title-serif">SRTF had the lowest wait; Round-Robin paid for fairness</h2>
+
                 <div class="split-wide">
-                    <div>
-                        <h2 class="title-serif" style="margin-bottom: 14px;">SRTF had the lowest wait; Round-Robin paid for fairness</h2>
-                        <div class="chart-panel">
-                            <canvas id="waitTatChart"></canvas>
-                        </div>
+                    <div class="chart-panel" style="height: 310px;">
+                        <canvas id="waitTatChart"></canvas>
                     </div>
 
-                    <div style="display: flex; flex-direction: column; gap: 22px;">
-                        <div class="stat-block">
-                            <div class="stat-num">9.6 <span style="font-size: 20px; color: var(--ink-3);">ticks</span></div>
-                            <div class="stat-label"><strong>SRTF</strong> — lowest average waiting time (and lowest response at 6.6 ticks).</div>
-                        </div>
-                        <div class="stat-block">
-                            <div class="stat-num">18.0 <span style="font-size: 20px; color: var(--ink-3);">ticks</span></div>
-                            <div class="stat-label"><strong>Round-Robin (q=4)</strong> — highest waiting time, though its response time (8.0) beat every non-preemptive policy.</div>
-                        </div>
-                        <div class="stat-block">
-                            <div class="stat-num">87.5%</div>
-                            <div class="stat-label"><strong>FCFS, SJF, and Priority</strong> tied for highest CPU utilization with only 4 switches.</div>
-                        </div>
-                    </div>
+                    <table class="clean-table" style="font-size: 12.5px;">
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Wait</th>
+                                <th>TAT</th>
+                                <th>Resp</th>
+                                <th>Util</th>
+                                <th>Sw</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>FCFS</td>
+                                <td class="mono">13.4</td>
+                                <td class="mono">19.0</td>
+                                <td class="mono">13.4</td>
+                                <td class="mono"><strong>87.5%</strong></td>
+                                <td class="mono">4</td>
+                            </tr>
+                            <tr>
+                                <td>SJF</td>
+                                <td class="mono">10.2</td>
+                                <td class="mono">15.8</td>
+                                <td class="mono">10.2</td>
+                                <td class="mono"><strong>87.5%</strong></td>
+                                <td class="mono">4</td>
+                            </tr>
+                            <tr class="best-row">
+                                <td><strong>SRTF</strong></td>
+                                <td class="mono"><strong>9.6</strong></td>
+                                <td class="mono"><strong>15.2</strong></td>
+                                <td class="mono"><strong>6.6</strong></td>
+                                <td class="mono">84.8%</td>
+                                <td class="mono">5</td>
+                            </tr>
+                            <tr>
+                                <td>Priority</td>
+                                <td class="mono">12.2</td>
+                                <td class="mono">17.8</td>
+                                <td class="mono">12.2</td>
+                                <td class="mono"><strong>87.5%</strong></td>
+                                <td class="mono">4</td>
+                            </tr>
+                            <tr>
+                                <td>Pri (Pre)</td>
+                                <td class="mono">14.2</td>
+                                <td class="mono">19.8</td>
+                                <td class="mono">10.4</td>
+                                <td class="mono">82.4%</td>
+                                <td class="mono">6</td>
+                            </tr>
+                            <tr>
+                                <td>RR (q=4)</td>
+                                <td class="mono">18.0</td>
+                                <td class="mono">23.6</td>
+                                <td class="mono">8.0</td>
+                                <td class="mono">77.8%</td>
+                                <td class="mono">8</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
 
-        <!-- SLIDE 7: CONTEXT SWITCH OVERHEAD -->
+        <!-- SLIDE 15: EXPERIMENT 1 - CONTEXT SWITCH OVERHEAD -->
         <section class="slide">
             <div class="top-bar">
-                <span class="section-tag">06 / Overhead Experiment</span>
+                <span class="section-tag">04 / Experiment 1</span>
                 <span class="mono">Sweeping CS = 0, 1, 2 ticks</span>
             </div>
 
@@ -724,52 +1184,86 @@
 
                     <ul class="plain-list">
                         <li class="highlight">
-                            <strong>At CS = 0 (ideal textbook case)</strong>
-                            <span>Every algorithm hits 100% CPU utilization and finishes in 28 ticks, because total burst is 28 with no idle gaps.</span>
+                            <strong>CS = 0 (ideal textbook case)</strong>
+                            <span>Every algorithm achieves 100% CPU utilization and finishes in 28 ticks because there are no idle gaps.</span>
                         </li>
                         <li>
-                            <strong>At CS = 2 ticks per switch</strong>
-                            <span>Non-preemptive policies lose 8 ticks total (77.8% utilization). Round-Robin loses 16 ticks and drops to <strong>63.6%</strong>.</span>
+                            <strong>CS = 1 tick per switch</strong>
+                            <span>Non-preemptive policies lose 4 ticks (87.5%). Round-Robin loses 8 ticks (77.8%).</span>
                         </li>
                         <li>
-                            <strong>Takeaway</strong>
-                            <span>Picking the Round-Robin time quantum is a balancing act: too small wastes CPU on switches; too large turns it into FCFS.</span>
+                            <strong>CS = 2 ticks per switch</strong>
+                            <span>Non-preemptive holds 77.8% (makespan 36), while Round-Robin loses 16 ticks and falls to <strong>63.6%</strong> (makespan 44).</span>
                         </li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- SLIDE 8: LIVE DEMO -->
+        <!-- SLIDE 16: EXPERIMENT 2 - ROUND-ROBIN QUANTUM SWEEP -->
         <section class="slide">
             <div class="top-bar">
-                <span class="section-tag">07 / Demo</span>
+                <span class="section-tag">04 / Experiment 2</span>
+                <span class="mono">Round-Robin Quantum q = 1 &rarr; 8 (CS = 1)</span>
+            </div>
+
+            <div class="main-area">
+                <div class="split-wide">
+                    <div>
+                        <h2 class="title-serif" style="margin-bottom: 14px;">The Round-Robin quantum trade-off in real numbers</h2>
+                        <div class="chart-panel">
+                            <canvas id="rrQuantumChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div class="stat-block">
+                            <div class="stat-num">q = 1</div>
+                            <div class="stat-label">Snappiest response (<strong>3.6t</strong>), but <strong>25 switches</strong> crash CPU utilization to <strong>52.8%</strong> and push wait to 32.2t.</div>
+                        </div>
+                        <div class="stat-block">
+                            <div class="stat-num">q = 4</div>
+                            <div class="stat-label">Sweet spot: <strong>8.0t</strong> response, <strong>8 switches</strong>, and <strong>77.8%</strong> CPU utilization.</div>
+                        </div>
+                        <div class="stat-block">
+                            <div class="stat-num">q = 8</div>
+                            <div class="stat-label">High utilization (<strong>84.8%</strong>), but response degrades to <strong>13.0t</strong> — almost identical to FCFS.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 17: LIVE DEMO & QUESTIONS -->
+        <section class="slide">
+            <div class="top-bar">
+                <span class="section-tag">05 / Live Demo</span>
                 <span>Running the app</span>
             </div>
 
             <div class="main-area" style="gap: 26px;">
                 <div>
-                    <h2 class="title-serif" style="font-size: clamp(38px, 4.5vw, 58px); margin-bottom: 10px;">Live Demo &amp; Questions</h2>
-                    <p class="lead">Everything runs locally in the browser with one command:</p>
+                    <h2 class="title-serif" style="font-size: clamp(40px, 4.8vw, 62px); margin-bottom: 10px;">Live Demo &amp; Questions</h2>
+                    <p class="lead">Everything runs locally in the browser with a single command:</p>
                 </div>
 
                 <div class="cmd-box" style="max-width: 760px;">
-                    <div class="cmd-comment"># Install packages and open the Streamlit UI</div>
+                    <div class="cmd-comment"># Install packages and launch the Streamlit UI</div>
                     pip install matplotlib pandas seaborn streamlit &amp;&amp; streamlit run app.py
                 </div>
 
-                <div class="cols-3" style="max-width: 900px;">
+                <div class="cols-3" style="max-width: 920px;">
                     <div class="panel">
-                        <strong style="font-size: 14.5px; display: block; margin-bottom: 4px;">1. Edit the workload</strong>
-                        <span style="font-size: 13.5px; color: var(--ink-2);">Click <span class="mono">+</span> to add <span class="mono">P6</span>, enter a burst time, and watch all 6 timelines recalculate.</span>
+                        <h3 style="font-size: 15px;">1. Add a new process</h3>
+                        <p style="font-size: 13.5px;">Click <span class="mono">+</span> to auto-create <span class="mono">P6</span> with <span class="mono">0</span> defaults, set a burst time, and watch all 6 timelines update live.</p>
                     </div>
                     <div class="panel">
-                        <strong style="font-size: 14.5px; display: block; margin-bottom: 4px;">2. Tune the sliders</strong>
-                        <span style="font-size: 13.5px; color: var(--ink-2);">Move the Round-Robin quantum and CS overhead sliders to test extreme cases.</span>
+                        <h3 style="font-size: 15px;">2. Slide quantum &amp; CS</h3>
+                        <p style="font-size: 13.5px;">Drop Round-Robin quantum to 1 or raise CS overhead to 3 and see the Gantt chart expand immediately.</p>
                     </div>
                     <div class="panel">
-                        <strong style="font-size: 14.5px; display: block; margin-bottom: 4px;">3. Study copies included</strong>
-                        <span style="font-size: 13.5px; color: var(--ink-2);">The <span class="mono">explained/</span> folder has line-by-line commented versions of all 3 files.</span>
+                        <h3 style="font-size: 15px;">3. Inspect the tabs</h3>
+                        <p style="font-size: 13.5px;">Walk through the Gantt Chart, full Metrics Table, and Context-Switch Overhead Sweep.</p>
                     </div>
                 </div>
             </div>
@@ -779,7 +1273,7 @@
 
     <div class="nav-bar">
         <button class="nav-btn" onclick="go(-1)" aria-label="Previous">&larr;</button>
-        <span class="counter" id="counter">1 / 8</span>
+        <span class="counter" id="counter">1 / 17</span>
         <button class="nav-btn" onclick="go(1)" aria-label="Next">&rarr;</button>
     </div>
 
@@ -821,6 +1315,16 @@
             P4: '#f97316', P5: '#06b6d4', CS: '#fbbf24'
         };
 
+        function buildSegments(segs, totalTicks) {
+            return segs.map(([label, start, end]) => {
+                const dur = end - start;
+                const w = (dur / totalTicks) * 100;
+                const fg = label === 'CS' ? '#16181D' : '#FFFFFF';
+                const txt = label === 'CS' ? '' : label;
+                return `<div class="seg" title="${label} (${start}–${end})" style="width:${w}%;background:${colors[label]};color:${fg}">${txt}</div>`;
+            }).join('');
+        }
+
         const ganttRows = [
             { name: 'FCFS', end: 32, segs: [['P1',0,8],['CS',8,9],['P2',9,13],['CS',13,14],['P3',14,23],['CS',23,24],['P4',24,29],['CS',29,30],['P5',30,32]] },
             { name: 'SJF', end: 32, segs: [['P1',0,8],['CS',8,9],['P5',9,11],['CS',11,12],['P2',12,16],['CS',16,17],['P4',17,22],['CS',22,23],['P3',23,32]] },
@@ -830,20 +1334,17 @@
             { name: 'Round-Robin (q=4)', end: 36, segs: [['P1',0,4],['CS',4,5],['P2',5,9],['CS',9,10],['P3',10,14],['CS',14,15],['P4',15,19],['CS',19,20],['P5',20,22],['CS',22,23],['P1',23,27],['CS',27,28],['P3',28,32],['CS',32,33],['P4',33,34],['CS',34,35],['P3',35,36]] }
         ];
 
-        const maxTick = 36;
+        // Slide 7 SRTF strip & Slide 9 RR strip
+        document.getElementById('srtfStrip').innerHTML = buildSegments(ganttRows[2].segs, 33);
+        document.getElementById('rrStrip').innerHTML = buildSegments(ganttRows[5].segs, 36);
+
+        // Slide 13 Full Gantt chart
         const ganttBox = document.getElementById('ganttBox');
         ganttRows.forEach((row) => {
-            const blocks = row.segs.map(([label, start, end]) => {
-                const dur = end - start;
-                const w = (dur / maxTick) * 100;
-                const fg = label === 'CS' ? '#16181D' : '#FFFFFF';
-                const txt = label === 'CS' ? '' : (dur >= 2 ? label : label);
-                return `<div class="seg" title="${label} (${start}–${end})" style="width:${w}%;background:${colors[label]};color:${fg}">${txt}</div>`;
-            }).join('');
             ganttBox.innerHTML += `
                 <div class="gantt-row">
                     <div class="gantt-name">${row.name}</div>
-                    <div class="gantt-bar">${blocks}</div>
+                    <div class="gantt-bar">${buildSegments(row.segs, 36)}</div>
                     <div class="gantt-end">${row.end}t</div>
                 </div>`;
         });
@@ -854,11 +1355,12 @@
                 <div></div>
             </div>`;
 
-        // Chart.js styling for clean light Keynote look
+        // Chart.js styling
         Chart.defaults.color = '#4B5563';
         Chart.defaults.font.family = "'Inter', sans-serif";
         Chart.defaults.font.size = 12;
 
+        // Slide 14: Waiting vs Turnaround
         new Chart(document.getElementById('waitTatChart'), {
             type: 'bar',
             data: {
@@ -881,6 +1383,7 @@
             }
         });
 
+        // Slide 15: Context-Switch Overhead Sweep
         new Chart(document.getElementById('csChart'), {
             type: 'line',
             data: {
@@ -901,6 +1404,62 @@
                 scales: {
                     x: { grid: { display: false } },
                     y: { min: 55, max: 105, grid: { color: '#EFECE6' }, title: { display: true, text: 'CPU Utilization (%)' } }
+                }
+            }
+        });
+
+        // Slide 16: Round-Robin Quantum Sweep (Dual Axis: CPU Util % vs Avg Response Ticks)
+        new Chart(document.getElementById('rrQuantumChart'), {
+            type: 'line',
+            data: {
+                labels: ['q = 1', 'q = 2', 'q = 4', 'q = 6', 'q = 8'],
+                datasets: [
+                    {
+                        label: 'CPU Utilization (%)',
+                        data: [52.8, 68.3, 77.8, 82.4, 84.8],
+                        borderColor: '#10b981',
+                        backgroundColor: '#10b981',
+                        borderWidth: 2.8,
+                        pointRadius: 5,
+                        tension: 0.2,
+                        yAxisID: 'yUtil'
+                    },
+                    {
+                        label: 'Avg Response Time (ticks)',
+                        data: [3.6, 5.2, 8.0, 10.6, 13.0],
+                        borderColor: '#2563EB',
+                        backgroundColor: '#2563EB',
+                        borderWidth: 2.8,
+                        pointRadius: 5,
+                        tension: 0.2,
+                        yAxisID: 'yResp'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } }
+                },
+                scales: {
+                    x: { grid: { display: false } },
+                    yUtil: {
+                        type: 'linear',
+                        position: 'left',
+                        min: 40,
+                        max: 100,
+                        grid: { color: '#EFECE6' },
+                        title: { display: true, text: 'CPU Utilization (%)' }
+                    },
+                    yResp: {
+                        type: 'linear',
+                        position: 'right',
+                        min: 0,
+                        max: 16,
+                        grid: { drawOnChartArea: false },
+                        title: { display: true, text: 'Avg Response (ticks)' }
+                    }
                 }
             }
         });
