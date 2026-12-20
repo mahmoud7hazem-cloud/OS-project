@@ -10,6 +10,7 @@ A beginner-friendly Python simulation split into **3 clean files** comparing 6 C
   - **Round-Robin** (Preemptive, configurable time quantum)
 - **`charts.py`** — Clean tables (`pandas` + `tabulate`) and modern charts (`seaborn` + `matplotlib`).
 - **`main.py`** — Input `PROCESSES`, settings (`TIME_QUANTUM`, `CS_OVERHEAD`), and running all comparisons.
+- **`explained/`** — Line-by-line commented study copies of every file (`scheduler_explained.py`, `charts_explained.py`, `main_explained.py`) for easy reading and exam/viva prep.
 
 ## How to Run
 ```bash
