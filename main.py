@@ -29,18 +29,19 @@ PROCESSES = [
 
 def main():
     # 1. Run all 6 scheduling algorithms
-    results = [simulate(PROCESSES, algo, TIME_QUANTUM, CS_OVERHEAD) for algo in ALGORITHMS]
+    results = []
+    for algo in ALGORITHMS:
+        results.append(simulate(PROCESSES, algo, TIME_QUANTUM, CS_OVERHEAD))
 
     # 2. Show Gantt timelines and comparison table
     print_gantt_text(results)
     print_comparison_table(results)
 
     # 3. Analyze context-switch overhead impact (CS = 0, 1, 2)
-    sweep_results = [
-        simulate(PROCESSES, algo, TIME_QUANTUM, cs)
-        for cs in (0, 1, 2)
-        for algo in ALGORITHMS
-    ]
+    sweep_results = []
+    for cs in (0, 1, 2):
+        for algo in ALGORITHMS:
+            sweep_results.append(simulate(PROCESSES, algo, TIME_QUANTUM, cs))
     print_overhead_table(sweep_results)
 
     # 4. Save visual charts

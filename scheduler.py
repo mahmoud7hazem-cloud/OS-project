@@ -1,4 +1,4 @@
-"""CPU Process Scheduling Simulation Engine.
+"""Simple CPU Process Scheduling Simulator (Beginner-Friendly Python).
 
 Supports 6 algorithms:
   - FCFS                  (Non-Preemptive)
@@ -19,32 +19,81 @@ ALGORITHMS = [
 ]
 
 
+def arrival_order(process):
+    """Used to sort processes by arrival time (and PID if tied)."""
+    return (process["arrival"], process["pid"])
+
+
+def find_shortest(ready_queue):
+    """Return the ready process with the smallest remaining CPU time."""
+    best = ready_queue[0]
+    for p in ready_queue:
+        if (p["remaining"], p["arrival"], p["pid"]) < (best["remaining"], best["arrival"], best["pid"]):
+            best = p
+    return best
+
+
+def find_highest_priority(ready_queue):
+    """Return the ready process with the highest priority (lowest number)."""
+    best = ready_queue[0]
+    for p in ready_queue:
+        if (p["priority"], p["arrival"], p["pid"]) < (best["priority"], best["arrival"], best["pid"]):
+            best = p
+    return best
+
+
 def pick_next(ready_queue, mode):
-    """Choose the next process from the ready queue according to the algorithm."""
-    if mode in ("FCFS", "Round-Robin"):
+    """Pick and remove the next process from the ready queue."""
+    if mode == "FCFS" or mode == "Round-Robin":
         return ready_queue.pop(0)
-    if mode in ("SJF", "SRTF"):
-        best = min(ready_queue, key=lambda p: (p["remaining"], p["arrival"], p["pid"]))
-    else:  # Priority / Priority (Preemptive)
-        best = min(ready_queue, key=lambda p: (p["priority"], p["arrival"], p["pid"]))
+
+    if mode == "SJF" or mode == "SRTF":
+        best = find_shortest(ready_queue)
+    else:
+        best = find_highest_priority(ready_queue)
+
     ready_queue.remove(best)
     return best
 
 
+def should_preempt(running, ready_queue, mode, used_quantum, quantum):
+    """Decide whether the currently running process should give up the CPU."""
+    if mode == "Round-Robin":
+        return used_quantum == quantum
+
+    if mode == "SRTF" and len(ready_queue) > 0:
+        return find_shortest(ready_queue)["remaining"] < running["remaining"]
+
+    if mode == "Priority (Preemptive)" and len(ready_queue) > 0:
+        return find_highest_priority(ready_queue)["priority"] < running["priority"]
+
+    return False
+
+
 def add_segment(timeline, label, start, end):
     """Add a (label, start, end) block to the Gantt timeline."""
-    if timeline and label != "CS" and timeline[-1][0] == label and timeline[-1][2] == start:
-        timeline[-1] = (label, timeline[-1][1], end)
+    if len(timeline) > 0 and label != "CS" and timeline[-1][0] == label and timeline[-1][2] == start:
+        prev_start = timeline[-1][1]
+        timeline[-1] = (label, prev_start, end)
     else:
         timeline.append((label, start, end))
 
 
 def simulate(processes, mode, quantum=4, cs_overhead=0):
-    """Simulate one CPU scheduling algorithm tick by tick."""
-    procs = [
-        {**p, "remaining": p["burst"], "start": -1, "finish": -1}
-        for p in sorted(processes, key=lambda p: (p["arrival"], p["pid"]))
-    ]
+    """Run one CPU scheduling algorithm tick by tick and return metrics."""
+    # Make clean copies so each algorithm starts fresh
+    procs = []
+    for p in processes:
+        procs.append({
+            "pid": p["pid"],
+            "arrival": p["arrival"],
+            "burst": p["burst"],
+            "priority": p["priority"],
+            "remaining": p["burst"],
+            "start": -1,
+            "finish": -1,
+        })
+    procs.sort(key=arrival_order)
 
     ready_queue = []
     timeline = []
@@ -63,20 +112,13 @@ def simulate(processes, mode, quantum=4, cs_overhead=0):
             idx += 1
 
         # 2. Check if the running process should be preempted
-        if running is not None:
-            if mode == "Round-Robin" and used_quantum == quantum:
-                ready_queue.append(running)
-                running = None
-            elif mode == "SRTF" and any(p["remaining"] < running["remaining"] for p in ready_queue):
-                ready_queue.append(running)
-                running = None
-            elif mode == "Priority (Preemptive)" and any(p["priority"] < running["priority"] for p in ready_queue):
-                ready_queue.append(running)
-                running = None
+        if running is not None and should_preempt(running, ready_queue, mode, used_quantum, quantum):
+            ready_queue.append(running)
+            running = None
 
         # 3. If CPU is free, pick the next process (or wait if IDLE)
         if running is None:
-            if not ready_queue:
+            if len(ready_queue) == 0:
                 next_arrival = procs[idx]["arrival"]
                 add_segment(timeline, "IDLE", time, next_arrival)
                 time = next_arrival
@@ -85,7 +127,7 @@ def simulate(processes, mode, quantum=4, cs_overhead=0):
             running = pick_next(ready_queue, mode)
             used_quantum = 0
 
-            # Apply context switch if changing to a different process
+            # Count a context switch if we changed to a different process
             if last_pid is not None and last_pid != running["pid"]:
                 switches += 1
                 if cs_overhead > 0:
@@ -105,32 +147,40 @@ def simulate(processes, mode, quantum=4, cs_overhead=0):
         used_quantum += 1
         time += 1
 
-        # 5. Mark process as finished if burst is complete
+        # 5. Mark process as finished when burst hits 0
         if running["remaining"] == 0:
             running["finish"] = time
             done += 1
             running = None
 
     # Calculate performance metrics
+    total_wait = 0
+    total_tat = 0
+    total_resp = 0
+    total_burst = 0
+
     for p in procs:
-        p["turnaround"] = p["finish"] - p["arrival"]
-        p["waiting"] = p["turnaround"] - p["burst"]
-        p["response"] = p["start"] - p["arrival"]
+        turnaround = p["finish"] - p["arrival"]
+        waiting = turnaround - p["burst"]
+        response = p["start"] - p["arrival"]
+        total_wait += waiting
+        total_tat += turnaround
+        total_resp += response
+        total_burst += p["burst"]
 
     n = len(procs)
-    total_burst = sum(p["burst"] for p in procs)
     total_cs = switches * cs_overhead
     title = f"Round-Robin (q={quantum})" if mode == "Round-Robin" else mode
 
     return {
         "name": title,
         "timeline": timeline,
-        "avg_wait": sum(p["waiting"] for p in procs) / n,
-        "avg_tat": sum(p["turnaround"] for p in procs) / n,
-        "avg_resp": sum(p["response"] for p in procs) / n,
+        "avg_wait": round(total_wait / n, 2),
+        "avg_tat": round(total_tat / n, 2),
+        "avg_resp": round(total_resp / n, 2),
         "makespan": time,
         "switches": switches,
         "cs_overhead": cs_overhead,
-        "cpu_util": (total_burst / time) * 100,
-        "cs_pct": (total_cs / time) * 100,
+        "cpu_util": round((total_burst / time) * 100, 1),
+        "cs_pct": round((total_cs / time) * 100, 1),
     }
