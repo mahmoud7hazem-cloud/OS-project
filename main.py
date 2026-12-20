@@ -6,6 +6,7 @@ Install & run:
 """
 
 from charts import (
+    draw_comparison_charts,
     draw_gantt_chart,
     print_comparison_table,
     print_gantt_text,
@@ -42,8 +43,9 @@ def main():
     ]
     print_overhead_table(sweep_results)
 
-    # 4. Save visual Gantt chart
+    # 4. Save visual charts
     draw_gantt_chart(results, filename="gantt_chart.png")
+    draw_comparison_charts(results, sweep_results, filename="comparison_charts.png")
 
 
 if __name__ == "__main__":
