@@ -1,13 +1,11 @@
-"""Easy, Good-Looking Tables & Charts using `pandas`, `seaborn`, and `tabulate`."""
+"""Clean Charts using `pandas`, `seaborn`, and `matplotlib`."""
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
-from tabulate import tabulate
 
-# One line makes all charts look clean and modern automatically
 sns.set_theme(style="whitegrid", palette="Set2")
 
 PALETTE = ["#3b82f6", "#10b981", "#8b5cf6", "#f97316", "#06b6d4", "#ec4899", "#eab308", "#14b8a6"]
@@ -26,33 +24,8 @@ def _get_colors(results):
     return colors
 
 
-def print_gantt_text(results):
-    """Print each algorithm's Gantt timeline in the terminal."""
-    for r in results:
-        line = ""
-        for label, start, end in r["timeline"]:
-            line += f"| {label}({start}-{end}) "
-        print(f"\n{r['name']}:\n{line}|")
-
-
-def print_comparison_table(results):
-    """Print a clean comparison table using pandas + tabulate."""
-    print("\n=== Algorithm Comparison ===")
-    df = pd.DataFrame(results)[["name", "avg_wait", "avg_tat", "avg_resp", "makespan", "cpu_util", "switches", "cs_pct"]]
-    df.columns = ["Algorithm", "Avg Wait", "Avg TAT", "Avg Resp", "Makespan", "CPU Util %", "Switches", "CS Ov %"]
-    print(tabulate(df, headers="keys", tablefmt="rounded_outline", showindex=False))
-
-
-def print_overhead_table(sweep_results):
-    """Print how increasing context-switch overhead affects performance."""
-    print("\n=== Context-Switch Overhead Impact (CS = 0, 1, 2) ===")
-    df = pd.DataFrame(sweep_results)[["name", "cs_overhead", "switches", "makespan", "avg_wait", "cpu_util"]]
-    df.columns = ["Algorithm", "CS Cost", "Switches", "Makespan", "Avg Wait", "CPU Util %"]
-    print(tabulate(df, headers="keys", tablefmt="rounded_outline", showindex=False))
-
-
-def draw_gantt_chart(results, filename="gantt_chart.png"):
-    """Draw a color-coded Gantt chart. Saves to PNG if filename is given, else returns fig."""
+def draw_gantt_chart(results):
+    """Return a matplotlib figure showing the color-coded Gantt chart."""
     colors = _get_colors(results)
     fig, ax = plt.subplots(figsize=(12, max(3.2, len(results) * 0.8)))
 
@@ -70,23 +43,17 @@ def draw_gantt_chart(results, filename="gantt_chart.png"):
     ax.set_title(f"CPU Process Scheduling — Gantt Chart (CS Overhead = {results[0]['cs_overhead']})", fontweight="bold")
     sns.despine()
     plt.tight_layout()
-
-    if filename is None:
-        return fig
-
-    plt.savefig(filename, dpi=150)
-    plt.close(fig)
-    print(f"\nSaved Gantt chart to: {filename}")
-    return None
+    return fig
 
 
-def draw_comparison_charts(results, sweep_results, filename="comparison_charts.png"):
-    """Draw 2 charts with seaborn: Avg Wait/TAT bars + CS Overhead lines."""
+def draw_comparison_charts(results, sweep_results):
+    """Return a 2-panel matplotlib figure: Avg Wait/TAT bars + CS Overhead curve."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.8))
 
     # Chart 1: Waiting vs. Turnaround Time
-    df = pd.DataFrame(results)[["name", "avg_wait", "avg_tat"]]
-    df = df.melt(id_vars="name", var_name="Metric", value_name="Ticks")
+    df = pd.DataFrame(results)[["name", "avg_wait", "avg_tat"]].melt(
+        id_vars="name", var_name="Metric", value_name="Ticks"
+    )
     df["Metric"] = df["Metric"].replace({"avg_wait": "Avg Waiting", "avg_tat": "Avg Turnaround"})
 
     sns.barplot(data=df, x="Ticks", y="name", hue="Metric", palette=["#3b82f6", "#8b5cf6"], ax=ax1)
@@ -109,11 +76,4 @@ def draw_comparison_charts(results, sweep_results, filename="comparison_charts.p
 
     sns.despine()
     plt.tight_layout()
-
-    if filename is None:
-        return fig
-
-    plt.savefig(filename, dpi=150)
-    plt.close(fig)
-    print(f"Saved comparison charts to: {filename}")
-    return None
+    return fig

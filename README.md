@@ -9,18 +9,29 @@ A beginner-friendly Python simulation with a **modern interactive Web GUI** (`St
   - **SJF** (Non-Preemptive) & **SRTF** (Preemptive SJF)
   - **Priority** (Non-Preemptive & Preemptive; `0` = highest priority)
   - **Round-Robin** (Preemptive, configurable time quantum)
-- **`charts.py`** — Clean tables (`pandas` + `tabulate`) and modern charts (`seaborn` + `matplotlib`).
-- **`main.py`** — Optional terminal runner that prints tables and saves `gantt_chart.png` and `comparison_charts.png`.
-- **`explained/`** — Line-by-line commented study copies of every file (`app_explained.py`, `scheduler_explained.py`, `charts_explained.py`, `main_explained.py`).
+- **`charts.py`** — Modern Gantt and comparison charts (`seaborn` + `matplotlib`).
+- **`presentation.html`** — Interactive 8-slide HTML presentation with live Gantt chart & Chart.js visuals (open in any browser).
+- **`explained/`** — Line-by-line commented study copies of every file (`app_explained.py`, `scheduler_explained.py`, `charts_explained.py`).
 
-## How to Run the GUI (Recommended)
+## Requirements
+- `matplotlib`
+- `pandas`
+- `seaborn`
+- `streamlit`
+
+## How to Install & Run the UI
+
+**One-line command (CMD / Bash):**
 ```bash
-pip install -r requirements.txt
+pip install matplotlib pandas seaborn streamlit && streamlit run app.py
+```
+
+**Or run separately (CMD / PowerShell / Bash):**
+```bash
+pip install matplotlib pandas seaborn streamlit
 streamlit run app.py
 ```
-This automatically opens the interactive GUI in your browser!
 
-## Or Run in Terminal Only
-```bash
-python main.py
-```
+> If `streamlit` is not recognized in your terminal, run `python -m streamlit run app.py` instead.
+
+This automatically opens the interactive GUI in your browser!
