@@ -1,22 +1,17 @@
-# Process Scheduling Simulation
+# CPU Process Scheduling Simulator
 
-A beginner-friendly Python simulation comparing CPU scheduling algorithms, context-switch overhead, and Gantt charts using standard Python libraries (`collections.deque`, `tabulate`, and `matplotlib`).
+A clean, single-file Python simulation (`main.py`, ~214 lines) comparing 6 CPU scheduling algorithms with context-switch overhead and Gantt chart visualization.
 
-## Project Structure (3 Simple Files)
+## Algorithms Included
+- **FCFS** (Non-Preemptive)
+- **SJF** (Non-Preemptive) & **SRTF** (Preemptive SJF)
+- **Priority** (Non-Preemptive & Preemptive; `0` = highest priority)
+- **Round-Robin** (Preemptive, configurable time quantum)
 
-1. **`algorithms.py`** — Plain, step-by-step implementations of `Process`, `ReadyQueue`, context switching, metrics, and all 6 scheduling algorithms:
-   - **FCFS** (`fcfs`) — Non-Preemptive
-   - **SJF** (`sjf_non_preemptive`) & **SRTF** (`sjf_preemptive`)
-   - **Priority Scheduling** (`priority_non_preemptive` & `priority_preemptive`)
-   - **Round-Robin** (`round_robin`)
-2. **`visualize.py`** — Prints clean tables (`tabulate`) and saves visual Gantt & overhead charts (`matplotlib`).
-3. **`main.py`** — Runs all algorithms, compares context-switch overhead (`CS = 0, 1, 2`), and generates `gantt_chart.png` and `overhead_impact.png`.
-
-## Setup & Run
-
+## How to Run
 ```bash
 pip install -r requirements.txt
-python3 main.py
+python main.py
 ```
 
-Edit `TIME_QUANTUM`, `CS_OVERHEAD`, or `get_sample_processes()` at the top of `main.py` to test different workloads.
+Edit `TIME_QUANTUM`, `CS_OVERHEAD`, or `PROCESSES` at the top of `main.py` to test other inputs. Running `main.py` prints Gantt timelines, comparison tables, context-switch overhead impact (`CS = 0, 1, 2`), and saves `gantt_chart.png`.
