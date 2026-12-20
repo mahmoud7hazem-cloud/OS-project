@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+gantt_chart.png
+overhead_impact.png
