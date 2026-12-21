@@ -70,16 +70,21 @@ for col in ("arrival", "burst", "priority"):
 if (valid_df["burst"] < 1).any():
     st.caption("ℹ️ Processes with CPU Burst = 0 are skipped until you set a burst of at least 1.")
 
-processes = valid_df[valid_df["burst"] >= 1].to_dict(orient="records")
+# Pull the 4 plain parallel lists (`names`, `arrival`, `burst`, `priority`) for processes with burst >= 1.
+active_df = valid_df[valid_df["burst"] >= 1]
+names = active_df["pid"].tolist()
+arrival = active_df["arrival"].tolist()
+burst = active_df["burst"].tolist()
+priority = active_df["priority"].tolist()
 
 # Stop cleanly with a warning if no valid processes or algorithms are selected.
-if not processes or not selected_algos:
+if not names or not selected_algos:
     st.warning("Add at least 1 valid process and select at least 1 algorithm to run the simulation.")
     st.stop()
 
 # --- Run Simulations ---
-results = [simulate(processes, algo, quantum, cs_overhead) for algo in selected_algos]
-sweep_results = [simulate(processes, algo, quantum, cs) for cs in (0, 1, 2) for algo in selected_algos]
+results = [simulate(algo, names, arrival, burst, priority, quantum, cs_overhead) for algo in selected_algos]
+sweep_results = [simulate(algo, names, arrival, burst, priority, quantum, cs) for cs in (0, 1, 2) for algo in selected_algos]
 
 # --- Top Summary KPI Cards ---
 best_wait = min(results, key=itemgetter("avg_wait"))  # Algorithm with lowest average waiting time

@@ -4,7 +4,7 @@ A beginner-friendly Python simulation with a **modern interactive Web GUI** (`St
 
 ## Project Structure
 - **`app.py`** — Interactive Web GUI (`Streamlit`): add/edit/delete processes live, adjust Round-Robin quantum & context-switch overhead sliders, and view live Gantt charts & metrics tables.
-- **`scheduler.py`** — Simple, step-by-step simulation engine for all 6 algorithms (no `lambda`s or advanced Python tricks):
+- **`scheduler.py`** — Ultra-simple simulation engine (~130 lines using plain lists `names`, `arrival`, `burst`, `priority`) for all 6 algorithms:
   - **FCFS** (Non-Preemptive)
   - **SJF** (Non-Preemptive) & **SRTF** (Preemptive SJF)
   - **Priority** (Non-Preemptive & Preemptive; `0` = highest priority)

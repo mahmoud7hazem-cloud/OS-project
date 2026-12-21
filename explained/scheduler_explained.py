@@ -1,7 +1,7 @@
-"""EXPLAINED VERSION of scheduler.py — Every line has a plain-English comment!
+"""EXPLAINED VERSION of scheduler.py — Every single line has a plain-English comment!
 
-Use this file to study or prepare for a presentation/viva.
-It is 100% identical in logic to ../scheduler.py.
+Built directly on the super-simple parallel-list style (`names`, `arrival`, `burst`, `priority`),
+extended to support all 6 algorithms, context-switch overhead, response time, and Gantt charts.
 """
 
 # List of all 6 CPU scheduling algorithms supported by our simulator.
@@ -15,136 +15,141 @@ ALGORITHMS = [
 ]
 
 
-# Sort key helper: compares arrival time first, and breaks ties using PID ("P1" < "P2").
-def arrival_order(process):
-    return (process["arrival"], process["pid"])
-
-
-# Finds the waiting process with the smallest value of `field` ("remaining" or "priority").
-def find_best(ready_queue, field):
-    best = ready_queue[0]  # Start by assuming the first waiting process is the best
-    for p in ready_queue:
-        # Compare by chosen field first, then break ties by arrival time, then PID.
-        if (p[field], p["arrival"], p["pid"]) < (best[field], best["arrival"], best["pid"]):
-            best = p
-    return best
-
-
-# Chooses the next process to run on the CPU AND removes it from ready_queue.
-def pick_next(ready_queue, mode):
-    # FCFS and Round-Robin both use FIFO (First-In, First-Out): take index 0 from the front.
-    if mode in ("FCFS", "Round-Robin"):
-        return ready_queue.pop(0)
-    # SJF/SRTF compare remaining CPU time; Priority modes compare priority number.
-    field = "remaining" if mode in ("SJF", "SRTF") else "priority"
-    best = find_best(ready_queue, field)
-    ready_queue.remove(best)  # Remove chosen process from ready queue so it moves to CPU
-    return best
-
-
-# Decides whether the currently running process should be interrupted (preempted).
-def should_preempt(running, ready_queue, mode, used_quantum, quantum):
-    # Round-Robin preempts as soon as the process uses its full time quantum.
-    if mode == "Round-Robin":
-        return used_quantum == quantum
-    # SRTF preempts if someone waiting has strictly less remaining burst time.
-    if mode == "SRTF" and ready_queue:
-        return find_best(ready_queue, "remaining")["remaining"] < running["remaining"]
-    # Preemptive Priority preempts if someone waiting has a strictly better (smaller) priority.
-    if mode == "Priority (Preemptive)" and ready_queue:
-        return find_best(ready_queue, "priority")["priority"] < running["priority"]
-    # Non-preemptive modes (FCFS, SJF, Priority) never preempt.
-    return False
-
-
-# Records a (label, start, end) block on the Gantt timeline, merging consecutive ticks of the same process.
-def add_segment(timeline, label, start, end):
-    if timeline and label != "CS" and timeline[-1][0] == label and timeline[-1][2] == start:
-        timeline[-1] = (label, timeline[-1][1], end)  # Extend previous block's end time
+# Adds a (label, start, end) block to the Gantt chart list.
+def add_gantt(gantt, label, start, end):
+    # If the previous block had the SAME label (and isn't "CS") and ended right when this one starts...
+    if len(gantt) > 0 and label != "CS" and gantt[-1][0] == label and gantt[-1][2] == start:
+        # ...merge them into one continuous bar by extending the previous end time!
+        gantt[-1] = (label, gantt[-1][1], end)
     else:
-        timeline.append((label, start, end))          # Start a brand-new block
+        # Otherwise append a brand-new block to the Gantt chart.
+        gantt.append((label, start, end))
 
 
-# Main simulation engine: runs one algorithm tick by tick and returns its timeline + metrics.
-def simulate(processes, mode, quantum=4, cs_overhead=0):
-    # Make fresh copies of every process dict so each algorithm starts with clean counters.
-    procs = [{**p, "remaining": p["burst"], "start": -1, "finish": -1} for p in processes]
-    # Sort processes by arrival time so we can admit them in chronological order.
-    procs.sort(key=arrival_order)
+# Main simulation function: takes the algorithm name and 4 simple parallel lists.
+def simulate(algorithm, names, arrival, burst, priority, quantum=4, cs_overhead=0):
+    n = len(names)                # Total number of processes
+    remaining = list(burst)       # Copy of burst times so we can subtract ticks as they run
+    first_start = [-1] * n        # Stores the very first tick each process gets the CPU (-1 = not yet)
+    ready_queue = []              # Indices (0, 1, 2...) of processes currently waiting for the CPU
+    gantt = []                    # List of (label, start, end) blocks used to draw the Gantt chart
 
-    ready_queue, timeline = [], []                    # Waiting queue and Gantt timeline blocks
-    time = idx = done = switches = used_quantum = 0   # Clock, arrival pointer, finished count, switches, RR counter
-    running = last_pid = None                         # Currently running process & last PID for switch detection
+    time = 0                      # Current CPU clock (starts at tick 0)
+    finished = 0                  # How many processes have completely finished so far
+    switches = 0                  # Total number of context switches between different processes
+    last = -1                     # Index of the last process that ran (-1 means nobody ran yet)
+    total_tat = 0                 # Running sum of Turnaround Times (used for average at the end)
+    total_wt = 0                  # Running sum of Waiting Times (used for average at the end)
+    total_rt = 0                  # Running sum of Response Times (used for average at the end)
 
-    # Keep ticking the CPU until every process has finished.
-    while done < len(procs):
-        # STEP 1: Admit all processes that have arrived by current `time`.
-        while idx < len(procs) and procs[idx]["arrival"] <= time:
-            ready_queue.append(procs[idx])
-            idx += 1
+    # Put any processes that arrive right at time 0 into the ready queue.
+    for i in range(n):
+        if arrival[i] == 0:
+            ready_queue.append(i)
 
-        # STEP 2: Check if the currently running process must be preempted.
-        if running and should_preempt(running, ready_queue, mode, used_quantum, quantum):
-            ready_queue.append(running)  # Put interrupted process back in the ready queue
-            running = None               # Free the CPU so Step 3 picks who runs next
+    # Keep running the CPU until all `n` processes have finished.
+    while finished < n:
+        # 1) CHOOSE THE NEXT PROCESS from the ready queue
+        if len(ready_queue) > 0:
+            # Start by picking the first process in the ready queue (used directly by FCFS & Round-Robin).
+            current = ready_queue[0]
+            # Check all waiting processes to see if another one beats `current` under this algorithm.
+            for i in ready_queue:
+                # Non-preemptive SJF picks the smallest original burst time.
+                if algorithm == "SJF" and burst[i] < burst[current]:
+                    current = i
+                # Preemptive SJF (SRTF) picks the smallest remaining time.
+                elif algorithm == "SRTF" and remaining[i] < remaining[current]:
+                    current = i
+                # Priority (both non-preemptive & preemptive) picks the smallest priority number.
+                elif algorithm in ("Priority", "Priority (Preemptive)") and priority[i] < priority[current]:
+                    current = i
+            # Remove the chosen process from the ready queue so it moves onto the CPU.
+            ready_queue.remove(current)
 
-        # STEP 3: If CPU is free, dispatch the next ready process (or fast-forward IDLE).
-        if running is None:
-            if not ready_queue:
-                # Nobody is waiting: jump the clock forward to the next arriving process.
-                next_arrival = procs[idx]["arrival"]
-                add_segment(timeline, "IDLE", time, next_arrival)
-                time = next_arrival
-                continue
-
-            running = pick_next(ready_queue, mode)  # Pick next process according to the algorithm
-            used_quantum = 0                        # Reset Round-Robin quantum counter
-
-            # Switching from one process to a DIFFERENT process counts as a context switch!
-            if last_pid is not None and last_pid != running["pid"]:
+            # 2) CONTEXT SWITCH: if a different process ran right before this one...
+            if last != -1 and last != current:
+                # ...count 1 context switch...
                 switches += 1
+                # ...and if context-switch overhead is > 0, spend `cs_overhead` ticks switching!
                 if cs_overhead > 0:
-                    add_segment(timeline, "CS", time, time + cs_overhead)  # Record CS block on Gantt chart
-                    time += cs_overhead                                    # Advance clock by CS cost
-                    # Admit any processes that arrived while the CPU was busy context-switching.
-                    while idx < len(procs) and procs[idx]["arrival"] <= time:
-                        ready_queue.append(procs[idx])
-                        idx += 1
+                    # Record a "CS" block on the Gantt timeline.
+                    add_gantt(gantt, "CS", time, time + cs_overhead)
+                    # Advance time tick-by-tick during CS so we don't miss any arriving processes.
+                    for step in range(cs_overhead):
+                        time += 1
+                        for i in range(n):
+                            if arrival[i] == time:
+                                ready_queue.append(i)
+            # Remember this process as the latest one on the CPU.
+            last = current
 
-            # Record first execution time (used to calculate Response Time).
-            if running["start"] == -1:
-                running["start"] = time
-            last_pid = running["pid"]
+            # If this is the very first time `current` runs on the CPU, save its start tick.
+            if first_start[current] == -1:
+                first_start[current] = time
 
-        # STEP 4: Execute the running process for 1 CPU tick.
-        add_segment(timeline, running["pid"], time, time + 1)
-        running["remaining"] -= 1
-        used_quantum += 1
-        time += 1
+            # 3) DECIDE HOW LONG THIS PROCESS WILL RUN
+            run_time = remaining[current]     # FCFS, SJF, Priority: run straight until finished
+            if algorithm == "Round-Robin" and run_time > quantum:
+                run_time = quantum            # Round-Robin: cap turn length at `quantum` ticks
+            if algorithm in ("SRTF", "Priority (Preemptive)"):
+                run_time = 1                  # Preemptive modes: run 1 tick, then re-check queue!
+        else:
+            # Nobody is waiting in the ready queue, so the CPU sits IDLE for 1 tick.
+            current = -1
+            run_time = 1
 
-        # STEP 5: If remaining burst hits 0, mark process finished and free the CPU.
-        if running["remaining"] == 0:
-            running["finish"] = time
-            done += 1
-            running = None
+        # 4) RUN ONE TICK AT A TIME and add any processes arriving at each tick
+        start_tick = time                     # Remember when this turn started (for Gantt chart)
+        for step in range(run_time):
+            time += 1                         # Advance CPU clock by 1 tick
+            for i in range(n):                # Check if any process arrives at this exact tick
+                if arrival[i] == time:
+                    ready_queue.append(i)
 
-    # --- Calculate Final Performance Metrics ---
-    n = len(procs)
-    total_tat = sum(p["finish"] - p["arrival"] for p in procs)   # Turnaround = Finish - Arrival
-    total_burst = sum(p["burst"] for p in procs)                 # Total useful CPU burst time
-    total_wait = total_tat - total_burst                         # Waiting = Turnaround - Burst
-    total_resp = sum(p["start"] - p["arrival"] for p in procs)   # Response = First Start - Arrival
-    total_cs = switches * cs_overhead                            # Total ticks spent context switching
+        # Record this block on the Gantt timeline (either "IDLE" or the process's name).
+        if current == -1:
+            add_gantt(gantt, "IDLE", start_tick, time)
+        else:
+            add_gantt(gantt, names[current], start_tick, time)
 
+        # 5) AFTER RUNNING: either put back in ready_queue or finish & compute its metrics
+        if current != -1:
+            # Subtract the ticks it just ran from its remaining burst time.
+            remaining[current] -= run_time
+
+            if remaining[current] > 0:
+                # Still has work left! Put it back in the ready queue:
+                if algorithm in ("SRTF", "Priority (Preemptive)"):
+                    # Put at FRONT so it keeps running on ties instead of needlessly switching.
+                    ready_queue.insert(0, current)
+                else:
+                    # Round-Robin: put at BACK of the queue so everyone else gets a turn.
+                    ready_queue.append(current)
+            else:
+                # Process just finished! Calculate its Turnaround, Waiting, and Response times:
+                tat = time - arrival[current]                # Turnaround = finish - arrival
+                wt = tat - burst[current]                    # Waiting = turnaround - burst
+                rt = first_start[current] - arrival[current] # Response = first_start - arrival
+                total_tat += tat                             # Add to turnaround sum
+                total_wt += wt                               # Add to waiting sum
+                total_rt += rt                               # Add to response sum
+                finished += 1                                # One more process completed!
+
+    # Label Round-Robin with its quantum (e.g., "Round-Robin (q=4)"); keep other names as-is.
+    title = f"Round-Robin (q={quantum})" if algorithm == "Round-Robin" else algorithm
+    total_cs = switches * cs_overhead  # Total ticks spent on context switching
+
+    # Return a summary dictionary used by `app.py` (GUI) and `charts.py`.
     return {
-        "name": f"Round-Robin (q={quantum})" if mode == "Round-Robin" else mode,
-        "timeline": timeline,
-        "avg_wait": round(total_wait / n, 2),
-        "avg_tat": round(total_tat / n, 2),
-        "avg_resp": round(total_resp / n, 2),
-        "makespan": time,
-        "switches": switches,
-        "cs_overhead": cs_overhead,
-        "cpu_util": round((total_burst / time) * 100, 1),
-        "cs_pct": round((total_cs / time) * 100, 1),
+        "name": title,                                      # Algorithm display name
+        "timeline": gantt,                                  # Gantt blocks [(label, start, end), ...]
+        "avg_wait": round(total_wt / n, 2),                 # Average Waiting Time
+        "avg_tat": round(total_tat / n, 2),                 # Average Turnaround Time
+        "avg_resp": round(total_rt / n, 2),                 # Average Response Time
+        "makespan": time,                                   # Total completion time from t=0
+        "switches": switches,                               # Total context switches
+        "cs_overhead": cs_overhead,                         # CS cost per switch (ticks)
+        "cpu_util": round((sum(burst) / time) * 100, 1),    # % of time doing useful CPU work
+        "cs_pct": round((total_cs / time) * 100, 1),        # % of time spent context switching
     }
